@@ -5,7 +5,6 @@ public class Account {
     String name;
     String lastname;
     double balance;
-    double amount;
     String id;
     String email;
     Scanner scanner;
@@ -44,7 +43,7 @@ public class Account {
     double deposit(){
         while (true){
             System.out.print("Enter amount to deposit: ");
-            amount = scanner.nextDouble();
+            double amount = scanner.nextDouble();
             if (amount > 0){
                 balance += amount;
                 System.out.printf("Successfully added %.2f$ to the balance!\n",amount);
@@ -58,7 +57,7 @@ public class Account {
     double withdraw(){
         while (true) {
             System.out.print("Enter amount to withdraw: ");
-            amount = scanner.nextDouble();
+            double amount = scanner.nextDouble();
             if (amount <= balance && amount >= 0){
                 balance -= amount;
                 System.out.printf("Successfully withdraw %.2f$\n",amount);
