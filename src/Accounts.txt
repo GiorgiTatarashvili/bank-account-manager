@@ -1,0 +1,2 @@
+Giorgi|Tatarashvili|12345|Giota@email.com|200.0
+Gio|ta|54321|giorgi@rame.rame|354.5

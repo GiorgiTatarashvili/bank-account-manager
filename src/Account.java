@@ -1,5 +1,4 @@
 import java.util.Scanner;
-
 public class Account {
 
     String name;
@@ -9,7 +8,15 @@ public class Account {
     String email;
     Scanner scanner;
 
-    Account(Scanner scanner){
+    Account(Scanner scanner ){
+        this.scanner = scanner;
+    }
+    Account(String name, String lastname, String id, String email, double balance,Scanner scanner){
+        this.name = name;
+        this.lastname = lastname;
+        this.id = id;
+        this.email = email;
+        this.balance = balance;
         this.scanner = scanner;
     }
 
@@ -25,7 +32,7 @@ public class Account {
                 break;
             }
             else {
-                System.out.println("Error: ID must contain exactly 10 digits.");
+                System.out.println("Error: ID must contain exactly 5 digits.");
             }
         }
         while (true) {
@@ -40,28 +47,28 @@ public class Account {
 
 
     }
-    double deposit(){
+    void deposit(){
         while (true){
             System.out.print("Enter amount to deposit: ");
             double amount = scanner.nextDouble();
             if (amount > 0){
                 balance += amount;
                 System.out.printf("Successfully added %.2f$ to the balance!\n",amount);
-                return balance;
+                return;
             }
             else {
                 System.out.println("Amount cant be 0 or negative!");
             }
         }
     }
-    double withdraw(){
+    void withdraw(){
         while (true) {
             System.out.print("Enter amount to withdraw: ");
             double amount = scanner.nextDouble();
             if (amount <= balance && amount >= 0){
                 balance -= amount;
                 System.out.printf("Successfully withdraw %.2f$\n",amount);
-                return balance;
+                return;
             }
             else {
                 System.out.println("Not enough funds on balance!");
